@@ -57,5 +57,31 @@ couponMessage: ''
         }
         return ;
     }
-  }
-})
+  },
+  discountAmount() {
+    if(!this.appliedCoupon) return 0;
+    if(this.appliedCoupon === 'SAVE10') {
+        let discount = this.cartSubtotal * 0.1;
+        if (discount > 50) {
+            discount = 50;
+        }
+        return discount;
+    }
+    return 0;
+  },
+  deliveryFee() {
+    if (this.appliedCoupon === 'FREESHIP') {
+        return 0;
+    }
+    return 4.99;
+  },
+//   total() {
+//     let total = this.____ - this.____ + this._____;
+//     if (total ___ 0) {
+//         total = ___;
+//     }
+//     return ____;
+//   }
+// methods: {
+
+});
